@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --boa-forest-deep: #052e24;
+  --boa-forest-rich: #14532d;
+  --boa-gold: #c6a15b;
+  --boa-gold-accessible: #92703c;
+  --boa-sage: #d6ddd1;
+  --boa-ivory: #f8f7f2;
+  --boa-white: #ffffff;
+  --boa-charcoal: #1f2925;
+  --boa-muted: #52675b;
+  --boa-error: #b42318;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest-deep: var(--boa-forest-deep);
+  --color-forest-rich: var(--boa-forest-rich);
+  --color-gold: var(--boa-gold);
+  --color-gold-dark: var(--boa-gold-accessible);
+  --color-sage: var(--boa-sage);
+  --color-ivory: var(--boa-ivory);
+  --color-charcoal: var(--boa-charcoal);
+  --color-muted: var(--boa-muted);
+  --color-error: var(--boa-error);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--boa-ivory);
+  color: var(--boa-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--boa-forest-deep);
+  letter-spacing: -0.02em;
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--boa-forest-rich);
+  outline-offset: 2px;
+}
+
+/* Scroll Reveal System — visible by default if JS fails or reduced motion */
+.boa-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-anim-ready .boa-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js-anim-ready .boa-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Hover Elevation */
+.boa-card-hover {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.boa-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--boa-forest-rich);
+  box-shadow: 0 14px 32px -12px rgba(5, 46, 36, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .boa-reveal,
+  .js-anim-ready .boa-reveal:not(.is-visible),
+  .boa-card-hover {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

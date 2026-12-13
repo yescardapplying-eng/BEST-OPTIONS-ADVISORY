@@ -1,0 +1,89 @@
+{
+  "totalPairs": 7,
+  "pairs": [
+    {
+      "locationName": "Faridabad",
+      "primarySourceSlug": "faridabad",
+      "primarySourceGroup": "Haryana",
+      "duplicateSourceSlugs": [
+        {
+          "sourceSlug": "faridabad-ncr",
+          "sourceGroup": "Delhi NCR"
+        }
+      ],
+      "resolution": "Consolidated under primary canonical identity; -ncr marked as alias"
+    },
+    {
+      "locationName": "Karnal",
+      "primarySourceSlug": "karnal",
+      "primarySourceGroup": "Haryana",
+      "duplicateSourceSlugs": [
+        {
+          "sourceSlug": "karnal-ncr",
+          "sourceGroup": "Delhi NCR"
+        }
+      ],
+      "resolution": "Consolidated under primary canonical identity; -ncr marked as alias"
+    },
+    {
+      "locationName": "Sonipat",
+      "primarySourceSlug": "sonipat",
+      "primarySourceGroup": "Haryana",
+      "duplicateSourceSlugs": [
+        {
+          "sourceSlug": "sonipat-ncr",
+          "sourceGroup": "Delhi NCR"
+        }
+      ],
+      "resolution": "Consolidated under primary canonical identity; -ncr marked as alias"
+    },
+    {
+      "locationName": "Ghaziabad",
+      "primarySourceSlug": "ghaziabad",
+      "primarySourceGroup": "Uttar Pradesh",
+      "duplicateSourceSlugs": [
+        {
+          "sourceSlug": "ghaziabad-ncr",
+          "sourceGroup": "Delhi NCR"
+        }
+      ],
+      "resolution": "Consolidated under primary canonical identity; -ncr marked as alias"
+    },
+    {
+      "locationName": "Muzaffarnagar",
+      "primarySourceSlug": "muzaffarnagar",
+      "primarySourceGroup": "Uttar Pradesh",
+      "duplicateSourceSlugs": [
+        {
+          "sourceSlug": "muzaffarnagar-ncr",
+          "sourceGroup": "Delhi NCR"
+        }
+      ],
+      "resolution": "Consolidated under primary canonical identity; -ncr marked as alias"
+    },
+    {
+      "locationName": "Alwar",
+      "primarySourceSlug": "alwar",
+      "primarySourceGroup": "Rajasthan",
+      "duplicateSourceSlugs": [
+        {
+          "sourceSlug": "alwar-ncr",
+          "sourceGroup": "Delhi NCR"
+        }
+      ],
+      "resolution": "Consolidated under primary canonical identity; -ncr marked as alias"
+    },
+    {
+      "locationName": "Bharatpur",
+      "primarySourceSlug": "bharatpur",
+      "primarySourceGroup": "Rajasthan",
+      "duplicateSourceSlugs": [
+        {
+          "sourceSlug": "bharatpur-ncr",
+          "sourceGroup": "Delhi NCR"
+        }
+      ],
+      "resolution": "Consolidated under primary canonical identity; -ncr marked as alias"
+    }
+  ]
+}

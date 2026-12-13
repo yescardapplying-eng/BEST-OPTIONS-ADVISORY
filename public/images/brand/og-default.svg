@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Best Options Advisory — Options Market Research and Advisory">
+  <rect width="1200" height="630" fill="#052E24"/>
+  <rect x="40" y="40" width="1120" height="550" rx="24" fill="none" stroke="#C6A15B" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="96" y="110" width="88" height="88" rx="16" fill="#14532D" stroke="#C6A15B" stroke-width="2"/>
+  <path d="M116 170 L132 152 L144 160 L162 134" fill="none" stroke="#C6A15B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="134" r="4.5" fill="#F8F7F2"/>
+  <text x="96" y="268" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#C6A15B" letter-spacing="3">OPTIONS-FOCUSED MARKET RESEARCH</text>
+  <text x="96" y="346" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="56" font-weight="700" fill="#F8F7F2">Best Options Advisory</text>
+  <text x="96" y="408" font-family="Inter, system-ui, sans-serif" font-size="28" fill="#D6DDD1">Research. Strategy. Discipline. | Mumbai Based · PAN India Coverage</text>
+  <text x="96" y="520" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#D6DDD1" fill-opacity="0.8">Options trading involves significant market risk. No recommendation can guarantee outcomes.</text>
+</svg>

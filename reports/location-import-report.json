@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-12T13:48:47.449Z",
+  "sourceFileCounts": {
+    "locationLandingPagesPart1.ts": 287,
+    "locationLandingPagesPart2.ts": 280,
+    "locationLandingPagesPart3.ts": 280
+  },
+  "totalSourceRecords": 847,
+  "uniqueSourceSlugs": 847,
+  "geographicGroupCounts": {
+    "Maharashtra": 63,
+    "Delhi NCR": 56,
+    "Uttar Pradesh": 56,
+    "Bihar": 56,
+    "Gujarat": 56,
+    "Rajasthan": 56,
+    "Madhya Pradesh": 56,
+    "Karnataka": 56,
+    "Telangana": 56,
+    "Tamil Nadu": 56,
+    "Punjab": 56,
+    "Haryana": 56,
+    "Chhattisgarh": 56,
+    "Jharkhand": 56,
+    "Chandigarh": 56
+  },
+  "successfullyImportedRecords": 847,
+  "missingRecords": 0,
+  "duplicateCandidateCount": 7
+}

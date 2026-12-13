@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Best Options Advisory icon">
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="#052E24"/>
+  <rect x="12" y="12" width="104" height="104" rx="18" fill="none" stroke="#C6A15B" stroke-width="2.5" stroke-opacity="0.8"/>
+  <path d="M32 84 L54 60 L70 72 L96 38" fill="none" stroke="#C6A15B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="38" r="6" fill="#F8F7F2"/>
+  <line x1="32" y1="96" x2="96" y2="96" stroke="#D6DDD1" stroke-width="3" stroke-opacity="0.6" stroke-linecap="round"/>
+</svg>
