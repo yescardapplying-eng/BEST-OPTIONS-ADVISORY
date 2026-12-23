@@ -1,17 +1,17 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, ShieldAlert, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
+  DEFAULT_INVESTMENT_OPTION,
+  DEFAULT_SEGMENT_OPTION,
   ENQUIRY_PACKAGE_OPTIONS,
   ENQUIRY_SERVICE_OPTIONS,
   INDIAN_STATES_AND_UTS,
 } from "@/data/indianStates";
 import {
-  CONSENT_VERSION,
   isValidIndianMobile,
   normalizeIndianMobile,
   submitEnquiry,
@@ -26,17 +26,16 @@ export function LeadEnquiryModal() {
     useEnquiryModal();
 
   const titleId = useId();
-  const descId = useId();
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
   const [stateValue, setStateValue] = useState("");
-  const [cityValue, setCityValue] = useState("");
-  const [interestedService, setInterestedService] = useState("");
-  const [interestedPackage, setInterestedPackage] = useState("");
-  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [segmentValue, setSegmentValue] = useState(DEFAULT_SEGMENT_OPTION);
+  const [investmentValue, setInvestmentValue] = useState(
+    DEFAULT_INVESTMENT_OPTION
+  );
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<
@@ -44,27 +43,12 @@ export function LeadEnquiryModal() {
   >("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const defaultCityFromContext =
-    options.defaultCity ??
-    options.locationContext?.locationSlug ??
-    pageLocationContext?.locationSlug ??
-    "";
-  const formattedDefaultCity = defaultCityFromContext
-    ? defaultCityFromContext
-        .split("-")
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-        .join(" ")
-    : "";
-
   const effectiveState =
     stateValue ||
     options.defaultState ||
     options.locationContext?.administrativeState ||
     pageLocationContext?.administrativeState ||
     "";
-  const effectiveCity = cityValue || formattedDefaultCity;
-  const effectiveService = interestedService || options.defaultService || "";
-  const effectivePackage = interestedPackage || options.defaultPackage || "";
 
   // Open automatically within 2 seconds (1500ms) on EVERY page load, refresh, and route change
   useEffect(() => {
@@ -139,19 +123,6 @@ export function LeadEnquiryModal() {
       errors.mobileNumber =
         "Please enter a valid 10-digit Indian mobile number.";
     }
-    if (!effectiveState.trim()) {
-      errors.stateValue = "Please select your State or Union Territory.";
-    }
-    if (effectiveCity.trim().length < 2) {
-      errors.cityValue = "Please enter your city or locality.";
-    }
-    if (!effectiveService.trim()) {
-      errors.interestedService = "Please select an interested service.";
-    }
-    if (!consentAccepted) {
-      errors.consentAccepted =
-        "Please accept the privacy consent before submitting.";
-    }
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -167,12 +138,9 @@ export function LeadEnquiryModal() {
     const result = await submitEnquiry({
       fullName: fullName.trim(),
       mobileNumber: normalizeIndianMobile(mobileNumber),
-      state: effectiveState.trim(),
-      city: effectiveCity.trim(),
-      interestedService: effectiveService.trim(),
-      interestedPackage: effectivePackage.trim() || undefined,
-      consentAccepted,
-      consentVersion: CONSENT_VERSION,
+      state: effectiveState.trim() || undefined,
+      interestedService: segmentValue || DEFAULT_SEGMENT_OPTION,
+      interestedPackage: investmentValue || DEFAULT_INVESTMENT_OPTION,
       sourcePage: pathname,
       submittedAt: new Date().toISOString(),
       locationContext:
@@ -187,8 +155,8 @@ export function LeadEnquiryModal() {
       );
       trackEvent("generate_lead", {
         source_page: pathname,
-        service_id: effectiveService,
-        package_id: effectivePackage || undefined,
+        service_id: segmentValue,
+        package_id: investmentValue,
         location_slug:
           (options.locationContext ?? pageLocationContext)?.locationSlug ||
           undefined,
@@ -229,11 +197,10 @@ export function LeadEnquiryModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        aria-describedby={descId}
         className="boa-modal-enter relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#D6DDD1] bg-white p-5 shadow-2xl sm:p-7"
       >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#D6DDD1] pb-4">
+        {/* Header — Site Icon + Title Only */}
+        <div className="flex items-center justify-between gap-4 border-b border-[#D6DDD1] pb-4">
           <div className="flex items-center gap-3">
             <img
               src={siteConfig.assets.icon}
@@ -242,18 +209,12 @@ export function LeadEnquiryModal() {
               height={44}
               className="h-11 w-11 shrink-0 rounded-lg object-contain"
             />
-            <div>
-              <h2
-                id={titleId}
-                className="font-heading text-lg font-bold text-[#052E24] sm:text-xl"
-              >
-                Discuss Your Options Advisory Requirements
-              </h2>
-              <p id={descId} className="mt-0.5 text-xs text-[#52675B] sm:text-sm">
-                Request information about available advisory services,
-                subscription plans and onboarding requirements.
-              </p>
-            </div>
+            <h2
+              id={titleId}
+              className="font-heading text-lg font-bold text-[#052E24] sm:text-xl"
+            >
+              Discuss Your Options Advisory Requirements
+            </h2>
           </div>
           <button
             type="button"
@@ -295,7 +256,7 @@ export function LeadEnquiryModal() {
               htmlFor="popup-mobile"
               className="block text-xs font-semibold text-[#052E24] sm:text-sm"
             >
-              Indian Mobile Number <span className="text-[#B42318]">*</span>
+              Mobile Number <span className="text-[#B42318]">*</span>
             </label>
             <input
               id="popup-mobile"
@@ -314,140 +275,70 @@ export function LeadEnquiryModal() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="popup-state"
-                className="block text-xs font-semibold text-[#052E24] sm:text-sm"
-              >
-                State / Union Territory{" "}
-                <span className="text-[#B42318]">*</span>
-              </label>
-              <select
-                id="popup-state"
-                required
-                value={effectiveState}
-                onChange={(e) => setStateValue(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
-              >
-                <option value="">Select State / UT</option>
-                {INDIAN_STATES_AND_UTS.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
-              {fieldErrors.stateValue && (
-                <p className="mt-1 text-xs text-[#B42318]" role="alert">
-                  {fieldErrors.stateValue}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="popup-city"
-                className="block text-xs font-semibold text-[#052E24] sm:text-sm"
-              >
-                City <span className="text-[#B42318]">*</span>
-              </label>
-              <input
-                id="popup-city"
-                type="text"
-                required
-                value={effectiveCity}
-                onChange={(e) => setCityValue(e.target.value)}
-                placeholder="Your city or locality"
-                className="mt-1 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
-              />
-              {fieldErrors.cityValue && (
-                <p className="mt-1 text-xs text-[#B42318]" role="alert">
-                  {fieldErrors.cityValue}
-                </p>
-              )}
-            </div>
+          <div>
+            <label
+              htmlFor="popup-state"
+              className="block text-xs font-semibold text-[#052E24] sm:text-sm"
+            >
+              State
+            </label>
+            <select
+              id="popup-state"
+              value={effectiveState}
+              onChange={(e) => setStateValue(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
+            >
+              <option value="">Select State</option>
+              {INDIAN_STATES_AND_UTS.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label
-                htmlFor="popup-service"
+                htmlFor="popup-segment"
                 className="block text-xs font-semibold text-[#052E24] sm:text-sm"
               >
-                Interested Service <span className="text-[#B42318]">*</span>
+                Segment
               </label>
               <select
-                id="popup-service"
-                required
-                value={effectiveService}
-                onChange={(e) => setInterestedService(e.target.value)}
+                id="popup-segment"
+                value={segmentValue}
+                onChange={(e) => setSegmentValue(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
               >
-                <option value="">Select Service</option>
                 {ENQUIRY_SERVICE_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
                 ))}
               </select>
-              {fieldErrors.interestedService && (
-                <p className="mt-1 text-xs text-[#B42318]" role="alert">
-                  {fieldErrors.interestedService}
-                </p>
-              )}
             </div>
 
             <div>
               <label
-                htmlFor="popup-package"
+                htmlFor="popup-investment"
                 className="block text-xs font-semibold text-[#052E24] sm:text-sm"
               >
-                Interested Package (Optional)
+                Investment
               </label>
               <select
-                id="popup-package"
-                value={effectivePackage}
-                onChange={(e) => setInterestedPackage(e.target.value)}
+                id="popup-investment"
+                value={investmentValue}
+                onChange={(e) => setInvestmentValue(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
               >
-                <option value="">Select Plan (Optional)</option>
-                {ENQUIRY_PACKAGE_OPTIONS.map((pkg) => (
-                  <option key={pkg} value={pkg}>
-                    {pkg}
+                {ENQUIRY_PACKAGE_OPTIONS.map((inv) => (
+                  <option key={inv} value={inv}>
+                    {inv}
                   </option>
                 ))}
               </select>
             </div>
-          </div>
-
-          {/* Consent Checkbox (Unchecked by default) */}
-          <div className="rounded-lg border border-[#D6DDD1] bg-[#F8F7F2] p-3">
-            <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#1F2925]">
-              <input
-                type="checkbox"
-                checked={consentAccepted}
-                onChange={(e) => setConsentAccepted(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#D6DDD1] text-[#14532D] focus:ring-[#14532D]"
-              />
-              <span>
-                I have read the{" "}
-                <Link
-                  href="/privacy-policy"
-                  onClick={() => closeModal()}
-                  className="font-semibold text-[#14532D] underline"
-                >
-                  Privacy Policy
-                </Link>{" "}
-                and agree to be contacted regarding my enquiry. I understand
-                that submitting this form does not establish an advisory
-                relationship or guarantee investment outcomes.
-              </span>
-            </label>
-            {fieldErrors.consentAccepted && (
-              <p className="mt-1.5 text-xs text-[#B42318]" role="alert">
-                {fieldErrors.consentAccepted}
-              </p>
-            )}
           </div>
 
           {/* Status Feedback */}
@@ -488,11 +379,6 @@ export function LeadEnquiryModal() {
           >
             {status === "submitting" ? "Submitting Enquiry..." : "Submit Enquiry"}
           </button>
-
-          <p className="text-center text-xs text-[#52675B]">
-            Options trading involves significant market risk. Do not share
-            brokerage passwords, OTPs, or trading credentials.
-          </p>
         </form>
       </div>
     </div>

@@ -38,19 +38,18 @@ export const INDIAN_STATES_AND_UTS: string[] = [
 ];
 
 export const ENQUIRY_SERVICE_OPTIONS: string[] = [
-  "General Options Advisory",
-  "Nifty Options",
-  "Bank Nifty Options",
-  "Sensex Options",
-  "Stock Options",
-  "Intraday Options",
-  "Positional Options",
-  "Not Sure Yet",
+  "Option (Call-Put)",
+  "Equity cash/ Intraday",
+  "Future (Derivatives)",
+  "Index",
 ];
 
 export const ENQUIRY_PACKAGE_OPTIONS: string[] = [
-  "Silver — ₹24,000",
-  "Gold — ₹54,000",
-  "Platinum — ₹98,000",
-  "Not Decided",
+  "Above Rs 50000",
+  "Above Rs 1lacs",
+  "Above Rs 3lacs",
+  "Above Rs 5lacs",
 ];
+
+export const DEFAULT_SEGMENT_OPTION = ENQUIRY_SERVICE_OPTIONS[0];
+export const DEFAULT_INVESTMENT_OPTION = ENQUIRY_PACKAGE_OPTIONS[0];

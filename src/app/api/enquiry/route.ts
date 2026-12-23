@@ -26,12 +26,13 @@ export async function POST(request: Request) {
   const fullName = (body.fullName || "").trim();
   const mobile = normalizeIndianMobile(body.mobileNumber || "");
   const email = (body.email || "").trim();
-  const state = (body.state || "").trim();
-  const city = (body.city || "").trim();
-  const interestedService = (body.interestedService || "").trim();
-  const interestedPackage = (body.interestedPackage || "").trim();
+  const state = (body.state || "").trim() || null;
+  const city = (body.city || "").trim() || null;
+  const interestedService =
+    (body.interestedService || "").trim() || "Option (Call-Put)";
+  const interestedPackage =
+    (body.interestedPackage || "").trim() || "Above Rs 50000";
   const message = (body.message || "").trim();
-  const consentAccepted = Boolean(body.consentAccepted);
   const consentVersion = (body.consentVersion || "2026-04-v1").trim();
   const sourcePage = (body.sourcePage || "/").trim();
   const locationSlug = body.locationContext?.locationSlug?.trim() || null;
@@ -53,20 +54,6 @@ export async function POST(request: Request) {
   if (email && !isValidEmail(email)) {
     return NextResponse.json(
       { ok: false, error: "Please enter a valid email address." },
-      { status: 400 }
-    );
-  }
-
-  if (!state || !city || !interestedService) {
-    return NextResponse.json(
-      { ok: false, error: "Please complete all required fields." },
-      { status: 400 }
-    );
-  }
-
-  if (!consentAccepted) {
-    return NextResponse.json(
-      { ok: false, error: "Privacy consent must be accepted before submitting." },
       { status: 400 }
     );
   }

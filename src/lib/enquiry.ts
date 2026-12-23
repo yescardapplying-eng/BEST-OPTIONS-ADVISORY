@@ -12,13 +12,13 @@ export interface EnquiryPayload {
   fullName: string;
   mobileNumber: string;
   email?: string;
-  state: string;
-  city: string;
-  interestedService: string;
+  state?: string;
+  city?: string;
+  interestedService?: string;
   interestedPackage?: string;
   message?: string;
-  consentAccepted: boolean;
-  consentVersion: string;
+  consentAccepted?: boolean;
+  consentVersion?: string;
   sourcePage: string;
   submittedAt: string;
   locationContext?: LocationEnquiryContext;

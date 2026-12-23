@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, ShieldAlert } from "lucide-react";
 import {
+  DEFAULT_INVESTMENT_OPTION,
+  DEFAULT_SEGMENT_OPTION,
   ENQUIRY_PACKAGE_OPTIONS,
   ENQUIRY_SERVICE_OPTIONS,
   INDIAN_STATES_AND_UTS,
 } from "@/data/indianStates";
 import {
-  CONSENT_VERSION,
   LocationEnquiryContext,
   isValidEmail,
   isValidIndianMobile,
@@ -31,7 +31,6 @@ export function ContactEnquiryForm({
   showEmailAndMessage = true,
   submitLabel = "Send Enquiry",
   defaultState = "",
-  defaultCity = "",
   locationContext,
 }: ContactEnquiryFormProps) {
   const pathname = usePathname();
@@ -42,11 +41,11 @@ export function ContactEnquiryForm({
   const [mobileNumber, setMobileNumber] = useState("");
   const [email, setEmail] = useState("");
   const [stateValue, setStateValue] = useState(defaultState);
-  const [cityValue, setCityValue] = useState(defaultCity);
-  const [interestedService, setInterestedService] = useState("");
-  const [interestedPackage, setInterestedPackage] = useState("");
+  const [segmentValue, setSegmentValue] = useState(DEFAULT_SEGMENT_OPTION);
+  const [investmentValue, setInvestmentValue] = useState(
+    DEFAULT_INVESTMENT_OPTION
+  );
   const [message, setMessage] = useState("");
-  const [consentAccepted, setConsentAccepted] = useState(false);
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<
@@ -73,19 +72,6 @@ export function ContactEnquiryForm({
     if (showEmailAndMessage && email.trim() && !isValidEmail(email)) {
       errors.email = "Please enter a valid email address.";
     }
-    if (!stateValue.trim()) {
-      errors.stateValue = "Please select your State or Union Territory.";
-    }
-    if (cityValue.trim().length < 2) {
-      errors.cityValue = "Please enter your city or locality.";
-    }
-    if (!interestedService.trim()) {
-      errors.interestedService = "Please select an interested service.";
-    }
-    if (!consentAccepted) {
-      errors.consentAccepted =
-        "Please accept the privacy consent before submitting.";
-    }
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -99,21 +85,18 @@ export function ContactEnquiryForm({
     setStatusMessage("");
     trackEvent("contact_form_submit", {
       source_page: pathname,
-      service_id: interestedService,
-      package_id: interestedPackage || undefined,
+      service_id: segmentValue,
+      package_id: investmentValue,
     });
 
     const result = await submitEnquiry({
       fullName: fullName.trim(),
       mobileNumber: normalizeIndianMobile(mobileNumber),
       email: showEmailAndMessage && email.trim() ? email.trim() : undefined,
-      state: stateValue.trim(),
-      city: cityValue.trim(),
-      interestedService: interestedService.trim(),
-      interestedPackage: interestedPackage.trim() || undefined,
+      state: stateValue.trim() || undefined,
+      interestedService: segmentValue || DEFAULT_SEGMENT_OPTION,
+      interestedPackage: investmentValue || DEFAULT_INVESTMENT_OPTION,
       message: showEmailAndMessage && message.trim() ? message.trim() : undefined,
-      consentAccepted,
-      consentVersion: CONSENT_VERSION,
       sourcePage: pathname,
       submittedAt: new Date().toISOString(),
       locationContext,
@@ -127,8 +110,8 @@ export function ContactEnquiryForm({
       );
       trackEvent("generate_lead", {
         source_page: pathname,
-        service_id: interestedService,
-        package_id: interestedPackage || undefined,
+        service_id: segmentValue,
+        package_id: investmentValue,
         location_slug: locationContext?.locationSlug || undefined,
       });
       window.setTimeout(() => {
@@ -184,7 +167,7 @@ export function ContactEnquiryForm({
             htmlFor="contact-mobile"
             className="block text-sm font-semibold text-[#052E24]"
           >
-            Indian Mobile Number <span className="text-[#B42318]">*</span>
+            Mobile Number <span className="text-[#B42318]">*</span>
           </label>
           <input
             id="contact-mobile"
@@ -228,105 +211,66 @@ export function ContactEnquiryForm({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="contact-state"
-            className="block text-sm font-semibold text-[#052E24]"
-          >
-            State or Union Territory <span className="text-[#B42318]">*</span>
-          </label>
-          <select
-            id="contact-state"
-            required
-            value={stateValue}
-            onChange={(e) => setStateValue(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
-          >
-            <option value="">Select State / UT</option>
-            {INDIAN_STATES_AND_UTS.map((st) => (
-              <option key={st} value={st}>
-                {st}
-              </option>
-            ))}
-          </select>
-          {fieldErrors.stateValue && (
-            <p className="mt-1 text-xs text-[#B42318]" role="alert">
-              {fieldErrors.stateValue}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="contact-city"
-            className="block text-sm font-semibold text-[#052E24]"
-          >
-            City / Locality <span className="text-[#B42318]">*</span>
-          </label>
-          <input
-            id="contact-city"
-            type="text"
-            required
-            value={cityValue}
-            onChange={(e) => setCityValue(e.target.value)}
-            placeholder="Your city or locality"
-            className="mt-1.5 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
-          />
-          {fieldErrors.cityValue && (
-            <p className="mt-1 text-xs text-[#B42318]" role="alert">
-              {fieldErrors.cityValue}
-            </p>
-          )}
-        </div>
+      <div>
+        <label
+          htmlFor="contact-state"
+          className="block text-sm font-semibold text-[#052E24]"
+        >
+          State
+        </label>
+        <select
+          id="contact-state"
+          value={stateValue}
+          onChange={(e) => setStateValue(e.target.value)}
+          className="mt-1.5 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
+        >
+          <option value="">Select State</option>
+          {INDIAN_STATES_AND_UTS.map((st) => (
+            <option key={st} value={st}>
+              {st}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label
-            htmlFor="contact-service"
+            htmlFor="contact-segment"
             className="block text-sm font-semibold text-[#052E24]"
           >
-            Interested Service <span className="text-[#B42318]">*</span>
+            Segment
           </label>
           <select
-            id="contact-service"
-            required
-            value={interestedService}
-            onChange={(e) => setInterestedService(e.target.value)}
+            id="contact-segment"
+            value={segmentValue}
+            onChange={(e) => setSegmentValue(e.target.value)}
             className="mt-1.5 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
           >
-            <option value="">Select Service</option>
             {ENQUIRY_SERVICE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
               </option>
             ))}
           </select>
-          {fieldErrors.interestedService && (
-            <p className="mt-1 text-xs text-[#B42318]" role="alert">
-              {fieldErrors.interestedService}
-            </p>
-          )}
         </div>
 
         <div>
           <label
-            htmlFor="contact-package"
+            htmlFor="contact-investment"
             className="block text-sm font-semibold text-[#052E24]"
           >
-            Interested Package (Optional)
+            Investment
           </label>
           <select
-            id="contact-package"
-            value={interestedPackage}
-            onChange={(e) => setInterestedPackage(e.target.value)}
+            id="contact-investment"
+            value={investmentValue}
+            onChange={(e) => setInvestmentValue(e.target.value)}
             className="mt-1.5 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
           >
-            <option value="">Select Plan (Optional)</option>
-            {ENQUIRY_PACKAGE_OPTIONS.map((pkg) => (
-              <option key={pkg} value={pkg}>
-                {pkg}
+            {ENQUIRY_PACKAGE_OPTIONS.map((inv) => (
+              <option key={inv} value={inv}>
+                {inv}
               </option>
             ))}
           </select>
@@ -346,40 +290,11 @@ export function ContactEnquiryForm({
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Share your service or onboarding questions (do not enter passwords, OTPs, or account credentials)."
+            placeholder="Share your enquiry message"
             className="mt-1.5 w-full rounded-lg border border-[#D6DDD1] bg-[#F8F7F2]/60 px-3.5 py-2.5 text-sm text-[#1F2925] focus:border-[#14532D] focus:bg-white focus:outline-none"
           />
         </div>
       )}
-
-      {/* Consent */}
-      <div className="rounded-lg border border-[#D6DDD1] bg-[#F8F7F2] p-3.5">
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#1F2925]">
-          <input
-            type="checkbox"
-            checked={consentAccepted}
-            onChange={(e) => setConsentAccepted(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#D6DDD1] text-[#14532D] focus:ring-[#14532D]"
-          />
-          <span>
-            I have read the{" "}
-            <Link
-              href="/privacy-policy"
-              className="font-semibold text-[#14532D] underline"
-            >
-              Privacy Policy
-            </Link>{" "}
-            and agree to be contacted regarding my enquiry. I understand that
-            submitting this form does not establish an advisory relationship or
-            guarantee investment outcomes.
-          </span>
-        </label>
-        {fieldErrors.consentAccepted && (
-          <p className="mt-1.5 text-xs text-[#B42318]" role="alert">
-            {fieldErrors.consentAccepted}
-          </p>
-        )}
-      </div>
 
       {/* Status */}
       <div aria-live="polite">
@@ -419,11 +334,6 @@ export function ContactEnquiryForm({
       >
         {status === "submitting" ? "Submitting..." : submitLabel}
       </button>
-
-      <p className="text-xs text-[#52675B]">
-        Options trading involves significant market risk. Do not share brokerage
-        passwords, OTPs, or trading-account credentials.
-      </p>
     </form>
   );
 }
