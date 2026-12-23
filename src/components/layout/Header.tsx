@@ -120,7 +120,7 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
-          {/* Brand Logo (3:1 proportion preserved) */}
+          {/* Brand Logo (uploaded 3:1 PNG preserved cleanly) */}
           <Link
             href="/"
             className="flex shrink-0 items-center focus-visible:rounded-md"
@@ -129,9 +129,9 @@ export function Header() {
             <img
               src={siteConfig.assets.logoLightBg}
               alt="Best Options Advisory"
-              width={168}
-              height={56}
-              className="h-11 w-auto sm:h-12"
+              width={186}
+              height={62}
+              className="h-10 w-auto object-contain sm:h-12"
             />
           </Link>
 
@@ -312,9 +312,9 @@ export function Header() {
                 <img
                   src={siteConfig.assets.logoLightBg}
                   alt="Best Options Advisory"
-                  width={150}
-                  height={50}
-                  className="h-10 w-auto"
+                  width={168}
+                  height={56}
+                  className="h-10 w-auto object-contain"
                 />
               </Link>
               <button

@@ -16,15 +16,15 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link
               href="/"
-              className="inline-block focus-visible:rounded-md"
+              className="inline-flex items-center rounded-xl bg-white px-3 py-2 shadow-sm focus-visible:rounded-xl"
               aria-label="Best Options Advisory Homepage"
             >
               <img
                 src={siteConfig.assets.logoDarkBg}
                 alt="Best Options Advisory"
-                width={168}
-                height={56}
-                className="h-11 w-auto"
+                width={176}
+                height={58}
+                className="h-10 w-auto object-contain"
               />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-[#D6DDD1]">

@@ -30,8 +30,11 @@ export const metadata: Metadata = {
   description:
     "Explore options advisory services, research coverage, subscription plans and market risk considerations. Mumbai-based service with intended PAN India coverage.",
   icons: {
-    icon: siteConfig.assets.icon,
-    apple: siteConfig.assets.icon,
+    icon: [
+      { url: "/images/brand/best-options-advisory-icon.png", type: "image/png" },
+    ],
+    shortcut: "/images/brand/best-options-advisory-icon.png",
+    apple: "/apple-touch-icon.png",
   },
   robots: siteConfig.isPrivatePreview
     ? { index: false, follow: false }

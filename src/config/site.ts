@@ -44,9 +44,9 @@ export const siteConfig = {
 
   // Brand Assets
   assets: {
-    logoLightBg: "/images/brand/best-options-advisory-logo.svg",
-    logoDarkBg: "/images/brand/best-options-advisory-logo-light.svg",
-    icon: "/images/brand/best-options-advisory-icon.svg",
+    logoLightBg: "/images/brand/best-options-advisory-logo.png",
+    logoDarkBg: "/images/brand/best-options-advisory-logo.png",
+    icon: "/images/brand/best-options-advisory-icon.png",
     ogImage: "/images/brand/og-default.svg",
   },
 
@@ -59,24 +59,9 @@ export const siteConfig = {
 
   // Form & Popup Behaviour
   popup: {
-    autoOpenDelayMs: 25000,
-    dismissSuppressionHours: 24,
-    excludedRoutes: [
-      "/privacy-policy",
-      "/terms-and-conditions",
-      "/refund-and-cancellation",
-      "/service-delivery-policy",
-      "/cookie-policy",
-      "/disclaimer",
-      "/copyright-policy",
-      "/regulatory-disclosures",
-      "/investor-charter",
-      "/investor-complaints",
-      "/grievance-redressal",
-      "/conflict-of-interest",
-      "/risk-disclosure",
-      "/thank-you",
-    ],
+    autoOpenDelayMs: 1500,
+    dismissSuppressionHours: 0,
+    excludedRoutes: [] as readonly string[],
   },
 } as const;
 
