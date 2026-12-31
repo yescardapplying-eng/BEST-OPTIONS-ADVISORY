@@ -4,23 +4,45 @@ let pool: mysql.Pool | null = null;
 let tableInitialized = false;
 
 export function isDatabaseConfigured(): boolean {
+  if (process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0) {
+    return true;
+  }
   return Boolean(
-    process.env.DB_HOST &&
-      process.env.DB_NAME &&
-      process.env.DB_USER
+    process.env.DB_HOST && process.env.DB_NAME && process.env.DB_USER
   );
 }
 
 export function getDbPool(): mysql.Pool {
   if (pool) return pool;
 
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  const ssl =
+    process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined;
+
+  if (databaseUrl) {
+    const parsed = new URL(databaseUrl);
+    pool = mysql.createPool({
+      host: parsed.hostname,
+      port: parsed.port ? parseInt(parsed.port, 10) : 3306,
+      user: decodeURIComponent(parsed.username),
+      password: decodeURIComponent(parsed.password),
+      database: parsed.pathname.replace(/^\//, ""),
+      ssl,
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0,
+      enableKeepAlive: true,
+      keepAliveInitialDelay: 10000,
+      timezone: "+05:30",
+    });
+    return pool;
+  }
+
   const host = process.env.DB_HOST || "localhost";
   const port = parseInt(process.env.DB_PORT || "3306", 10);
   const user = process.env.DB_USER || "root";
   const password = process.env.DB_PASS || process.env.DB_PASSWORD || "";
   const database = process.env.DB_NAME || "best_options_advisory";
-  const ssl =
-    process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined;
 
   pool = mysql.createPool({
     host,
