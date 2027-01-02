@@ -170,13 +170,15 @@ export default async function BlogArticlePage({
 
           {/* Article Body */}
           <article className="space-y-8 lg:col-span-8">
-            <img
-              src={article.featuredImage}
-              alt={article.featuredImageAlt}
-              width={800}
-              height={450}
-              className="aspect-video w-full rounded-2xl border border-[#D6DDD1] object-cover"
-            />
+            <div className="boa-img-wrap aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#D6DDD1] bg-[#052E24] shadow-sm">
+              <img
+                src={article.featuredImage}
+                alt={article.featuredImageAlt}
+                width={1280}
+                height={720}
+                className="boa-img-zoom h-full w-full object-cover"
+              />
+            </div>
 
             {/* Mobile Collapsible TOC */}
             <details className="rounded-xl border border-[#D6DDD1] bg-white p-4 lg:hidden">

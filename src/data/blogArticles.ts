@@ -64,8 +64,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-02",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-research.svg",
-    featuredImageAlt: "Illustration of options advisory evaluation framework and research structure",
+    featuredImage: "/images/blog/how-to-choose-options-advisory-india.webp",
+    featuredImageAlt: "Evaluating an options advisory service in India using a research checklist, magnifying glass, and market chart laptop",
     introduction:
       "Choosing an options advisory service involves more than comparing subscription prices or evaluating promotional claims. Derivatives are complex financial instruments, and the research or advisory service associated with them should be assessed carefully.",
     sections: [
@@ -161,8 +161,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-03",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-research.svg",
-    featuredImageAlt: "Conceptual chart showing Nifty options market structure and volatility context",
+    featuredImage: "/images/blog/nifty-options-research-context.webp",
+    featuredImageAlt: "Nifty options market research workspace featuring candlestick chart analysis, hourglass for time decay, and research notes",
     introduction:
       "Nifty options are derivatives linked to the Nifty index. Their value can change because of movements in the underlying index, expected volatility, time remaining until expiry, and prevailing market liquidity.",
     sections: [
@@ -259,8 +259,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-04",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-risk.svg",
-    featuredImageAlt: "Illustration of banking sector volatility and options risk analysis",
+    featuredImage: "/images/blog/bank-nifty-options-sector-risk.webp",
+    featuredImageAlt: "Bank Nifty options sector risk illustration showing banking pillars, volatility risk gauge, and candlestick chart",
     introduction:
       "Banking-index options are influenced by market expectations concerning the banking sector as well as broader equity-market movements. Their behaviour may differ markedly from that of a diversified market index.",
     sections: [
@@ -348,8 +348,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-05",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-research.svg",
-    featuredImageAlt: "Illustration of Sensex options contract evaluation and liquidity assessment",
+    featuredImage: "/images/blog/sensex-options-contract-risks.webp",
+    featuredImageAlt: "Sensex options research and contract risk considerations featuring BSE tower, magnifying glass, and market chart analysis",
     introduction:
       "Sensex options are derivatives linked to the Sensex index. Their research requirements include understanding the underlying large-cap market environment and the characteristics of the specific available contracts.",
     sections: [
@@ -437,8 +437,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-06",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-risk.svg",
-    featuredImageAlt: "Illustration of stock options liquidity and corporate event risk",
+    featuredImage: "/images/blog/stock-options-liquidity-settlement.webp",
+    featuredImageAlt: "Stock options research illustration showing liquidity exchange arrows, settlement calendar, balance scale, and risk shield",
     introduction:
       "Stock options provide derivatives exposure linked to individual company shares. Unlike broad index options, they may be particularly sensitive to company-specific developments and contract liquidity constraints.",
     sections: [
@@ -526,8 +526,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-07",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-research.svg",
-    featuredImageAlt: "Comparison diagram of intraday and positional options research horizons",
+    featuredImage: "/images/blog/intraday-vs-positional-options.webp",
+    featuredImageAlt: "Split comparison of intraday options research with stopwatch and positional multi-session options research with calendar",
     introduction:
       "Intraday and positional options research differ primarily in their time horizon. Neither approach should be assumed to be safer or more profitable solely because of the expected holding period.",
     sections: [
@@ -618,8 +618,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-08",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-research.svg",
-    featuredImageAlt: "Illustration of transparent subscription plan evaluation and fee disclosures",
+    featuredImage: "/images/blog/advisory-subscription-fees-transparency.webp",
+    featuredImageAlt: "Options advisory subscription plans transparency featuring fee tag, research checklist, calculator, and compliance shield",
     introduction:
       "An options advisory subscription is a commercial arrangement whose terms should be understood thoroughly before payment. Comparing headline prices alone may not provide a complete picture of the service.",
     sections: [
@@ -715,8 +715,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: "2026-04-09",
     authorName: "Best Options Advisory Research Desk",
     reviewerNote: "Editorial compliance review pending final registration verification.",
-    featuredImage: "/images/blog/insights-risk.svg",
-    featuredImageAlt: "Illustration of options trading risks and regulatory investor awareness",
+    featuredImage: "/images/blog/options-trading-risks-india.webp",
+    featuredImageAlt: "Options trading risks in India illustrated with India map chart, warning triangle, risk gauge, and regulatory balance scale",
     introduction:
       "Options are financial derivatives whose value depends on an underlying instrument and several contract-related factors. While they offer varied market exposure, they also involve substantial financial risks.",
     sections: [

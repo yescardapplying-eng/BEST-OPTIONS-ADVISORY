@@ -37,16 +37,19 @@ export function BlogDirectoryClient({ articles }: { articles: BlogArticle[] }) {
     <div className="space-y-12">
       {/* Featured Article */}
       {featured && (
-        <article className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#D6DDD1] bg-white lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <article className="group boa-card-hover grid grid-cols-1 overflow-hidden rounded-2xl border border-[#D6DDD1] bg-white lg:grid-cols-12">
+          <Link
+            href={`/blog/${featured.slug}`}
+            className="boa-img-wrap block aspect-[16/9] bg-[#052E24] lg:col-span-5 lg:aspect-auto lg:min-h-[280px]"
+          >
             <img
               src={featured.featuredImage}
               alt={featured.featuredImageAlt}
-              width={800}
-              height={450}
-              className="h-full w-full object-cover"
+              width={1280}
+              height={720}
+              className="boa-img-zoom h-full w-full object-cover"
             />
-          </div>
+          </Link>
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
             <div>
               <span className="inline-block rounded-full bg-[#F8F7F2] px-3 py-1 text-xs font-semibold text-[#92703C]">
@@ -149,16 +152,21 @@ export function BlogDirectoryClient({ articles }: { articles: BlogArticle[] }) {
           {filtered.map((article) => (
             <article
               key={article.slug}
-              className="boa-card-hover flex flex-col overflow-hidden rounded-2xl border border-[#D6DDD1] bg-white"
+              className="group boa-card-hover flex flex-col overflow-hidden rounded-2xl border border-[#D6DDD1] bg-white"
             >
-              <img
-                src={article.featuredImage}
-                alt={article.featuredImageAlt}
-                width={800}
-                height={450}
-                loading="lazy"
-                className="aspect-video w-full object-cover"
-              />
+              <Link
+                href={`/blog/${article.slug}`}
+                className="boa-img-wrap block aspect-[16/9] w-full bg-[#052E24]"
+              >
+                <img
+                  src={article.featuredImage}
+                  alt={article.featuredImageAlt}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  className="boa-img-zoom h-full w-full object-cover"
+                />
+              </Link>
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#92703C]">

@@ -353,17 +353,29 @@ export function LocationPageTemplate({
                 <Link
                   key={art.slug}
                   href={`/blog/${art.slug}`}
-                  className="boa-card-hover rounded-2xl border border-[#D6DDD1] bg-white p-5"
+                  className="group boa-card-hover overflow-hidden rounded-2xl border border-[#D6DDD1] bg-white"
                 >
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#92703C]">
-                    {art.category}
-                  </span>
-                  <h3 className="mt-1.5 font-heading text-base font-bold text-[#052E24]">
-                    {art.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-[#52675B]">
-                    {art.publishedAt} · {estimateReadingMinutes(art)} min read
-                  </p>
+                  <div className="boa-img-wrap aspect-[16/9] w-full bg-[#052E24]">
+                    <img
+                      src={art.featuredImage}
+                      alt={art.featuredImageAlt}
+                      width={1280}
+                      height={720}
+                      loading="lazy"
+                      className="boa-img-zoom h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#92703C]">
+                      {art.category}
+                    </span>
+                    <h3 className="mt-1.5 font-heading text-base font-bold text-[#052E24]">
+                      {art.title}
+                    </h3>
+                    <p className="mt-2 text-xs text-[#52675B]">
+                      {art.publishedAt} · {estimateReadingMinutes(art)} min read
+                    </p>
+                  </div>
                 </Link>
               ))}
             </div>

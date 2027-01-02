@@ -150,6 +150,42 @@
   box-shadow: 0 18px 38px -14px rgba(5, 46, 36, 0.18);
 }
 
+/* Smooth Image Hover Zoom & Subtle Shine Animation */
+.boa-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.boa-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(198, 161, 91, 0.18) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .boa-img-wrap::after,
+.boa-img-wrap:hover::after {
+  transform: translateX(110%);
+}
+
+.boa-img-zoom {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+
+.group:hover .boa-img-zoom,
+.boa-img-wrap:hover .boa-img-zoom {
+  transform: scale(1.07);
+  filter: brightness(1.04) contrast(1.02);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -162,7 +198,9 @@
   .js-anim-ready .boa-hero-item.is-visible,
   .boa-modal-enter,
   .boa-backdrop-enter,
-  .boa-card-hover {
+  .boa-card-hover,
+  .boa-img-zoom,
+  .boa-img-wrap::after {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

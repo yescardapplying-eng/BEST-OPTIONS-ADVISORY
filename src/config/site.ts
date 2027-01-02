@@ -47,7 +47,7 @@ export const siteConfig = {
     logoLightBg: "/images/brand/best-options-advisory-logo.png",
     logoDarkBg: "/images/brand/best-options-advisory-logo.png",
     icon: "/images/brand/best-options-advisory-icon.png",
-    ogImage: "/images/brand/og-default.svg",
+    ogImage: "/images/brand/og-default.webp",
   },
 
   // Statutory & General Risk Copy
